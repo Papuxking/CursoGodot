@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://qwmunbcyx57e"]
+
+[ext_resource type="Script" uid="uid://cl6tbavu6fdbx" path="res://scenes/levels/transition/transition_gate.gd" id="1_gqr27"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6frlk"]
+radius = 1.5
+
+[node name="TransitionGate" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gqr27")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_6frlk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
